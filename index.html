@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadEasy – Reading Assistance Website</title>
+<meta name="description" content="ReadEasy: Read Better. Listen Easier. Learn More.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#tools">Skip to reading tools</a>
+<header class="site-header">
+ <div class="wrap bar">
+  <a class="logo" href="#home" aria-label="ReadEasy home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#5b6cf0"/><path d="M8 10h8a3 3 0 0 1 1 .2V25a3 3 0 0 0-1-.2H8zM26 10h-8a3 3 0 0 0-1 .2V25a3 3 0 0 1 1-.2h8z" fill="#fff"/></svg><span>Read<b>Easy</b></span></a>
+  <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
+  <nav id="nav" aria-label="Main">
+   <a href="#home">Home</a><a href="#tools">Reading Tools</a><a href="#features">Features</a><a href="#about">About</a>
+   <a class="btn primary" href="#tools">Start Reading</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section id="home" class="hero"><div class="wrap hero-grid">
+ <div>
+  <p class="tag">Read Better. Listen Easier. Learn More.</p>
+  <h1>Make Reading Easier for Everyone.</h1>
+  <p class="lead">Listen to your lessons, customize your reading experience, and understand difficult text with ReadEasy.</p>
+  <div class="row"><a class="btn primary" href="#tools">Start Reading</a><a class="btn" href="#features">Explore Features</a></div>
+ </div>
+ <svg class="art" viewBox="0 0 320 240" role="img" aria-label="Illustration of an open book with sound waves"><rect x="10" y="20" width="300" height="200" rx="28" fill="#e6e9ff"/><path d="M60 70h95a12 12 0 0 1 5 1v109a12 12 0 0 0-5-1H60zM260 70h-95a12 12 0 0 0-5 1v109a12 12 0 0 1 5-1h95z" fill="#fff" stroke="#5b6cf0" stroke-width="4"/><g stroke="#9aa5f5" stroke-width="5" stroke-linecap="round"><path d="M80 100h60M80 120h60M80 140h45M180 100h60M180 120h60M180 140h45"/></g><g fill="none" stroke="#7c5cd6" stroke-width="5" stroke-linecap="round"><path d="M135 38q25-18 50 0M120 28q40-30 80 0"/></g></svg>
+</div></section>
+
+<section id="tools" class="sec alt"><div class="wrap">
+ <h2>Reading Workspace</h2>
+ <div id="status" class="status" role="status" aria-live="polite">Ready. Paste text or load a sample to begin.</div>
+ <div class="grid2">
+  <div class="card" id="inputPanel">
+   <h3>1. Your Text</h3>
+   <label for="text">Text to read</label>
+   <textarea id="text" rows="9" placeholder="Paste or type your lesson, article, notes, or any text here..." aria-describedby="help count"></textarea>
+   <p id="help" class="hint">Tip: paste a lesson, then press Read Aloud. Your text stays in your browser and is never saved or sent anywhere.</p>
+   <p id="count" class="hint"><span id="chars">0</span> characters · <span id="words">0</span> words</p>
+   <div class="row"><button class="btn" id="clear">Clear Text</button><button class="btn" id="sample">Load Sample Text</button><button class="btn" id="copyOrig">Copy Original</button><button class="btn" id="dlOrig">Download .txt</button></div>
+   <div class="fields">
+    <div><label for="lang">Language</label><select id="lang"><option value="auto">Auto Detect / Default</option><option value="en">English</option><option value="fil">Filipino</option><option value="ceb">Cebuano</option><option value="mrw">Maranao</option></select></div>
+    <div><label for="voice">Voice</label><select id="voice"></select></div>
+    <div><label for="rate">Reading speed</label><select id="rate"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1.0x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2.0x</option></select></div>
+   </div>
+   <p id="voiceNote" class="hint" aria-live="polite"></p>
+   <h3>2. Listen</h3>
+   <div class="row" role="group" aria-label="Playback controls">
+    <button class="btn primary" id="play">▶ Read Aloud</button><button class="btn" id="pause">⏸ Pause</button><button class="btn" id="resume">⏯ Resume</button><button class="btn" id="stop">⏹ Stop</button><button class="btn" id="restart">↺ Restart</button>
+   </div>
+   <p id="state" class="state">State: Idle</p>
+  </div>
+
+  <div class="card" id="previewPanel">
+   <div class="between"><h3>Reading Preview</h3><button class="btn" id="exitFocus" hidden>✕ Exit Focus Reading</button></div>
+   <div class="row ctl" role="group" aria-label="Appearance settings">
+    <button class="btn" id="fMinus" aria-label="Decrease text size">A−</button><button class="btn" id="fReset" aria-label="Reset text size">Reset</button><button class="btn" id="fPlus" aria-label="Increase text size">A+</button>
+    <label for="theme" class="sr">Reading mode</label>
+    <select id="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option><option value="blue">Soft Blue</option><option value="contrast">High Contrast</option></select>
+    <button class="btn" id="focusBtn" aria-pressed="false">Focus Reading</button>
+   </div>
+   <div id="preview" class="preview" tabindex="0" aria-label="Reading preview"></div>
+  </div>
+ </div>
+
+ <div class="card" id="simpPanel">
+  <h3>3. Text Simplifier</h3>
+  <p class="hint">A basic, rule-based helper (no AI): splits long sentences and swaps some difficult English words. Your original text is never changed unless you choose Replace.</p>
+  <div class="row"><button class="btn primary" id="simplify">Simplify Text</button><span id="busy" class="busy" hidden>Processing…</span></div>
+  <label for="simpOut">Simplified text</label>
+  <textarea id="simpOut" rows="6" readonly placeholder="Simplified text will appear here."></textarea>
+  <div class="row"><button class="btn" id="copySimp">Copy Simplified Text</button><button class="btn" id="dlSimp">Download Simplified .txt</button><button class="btn" id="replace">Replace Original Text</button><button class="btn" id="clearSimp">Clear Simplified Text</button></div>
+ </div>
+</div></section>
+
+<section id="features" class="sec"><div class="wrap">
+ <h2>Features Designed for Better Learning</h2>
+ <div class="cards3">
+  <article class="card"><div class="ico">🔊</div><h3>Read Aloud</h3><p>Listen to lessons and educational materials instead of reading everything manually.</p></article>
+  <article class="card"><div class="ico">🔠</div><h3>Adjustable Text Size</h3><p>Make the reading text larger or smaller for a comfortable experience.</p></article>
+  <article class="card"><div class="ico">🎨</div><h3>Custom Reading Modes</h3><p>Choose a background and text combination that suits your preferences.</p></article>
+  <article class="card"><div class="ico">🌐</div><h3>Multiple Language Options</h3><p>Work with English, Filipino, Cebuano, and Maranao text while using the speech voices available on your device.</p></article>
+  <article class="card"><div class="ico">✨</div><h3>Text Simplifier</h3><p>Make supported difficult text easier to understand with a basic built-in simplification tool.</p></article>
+  <article class="card"><div class="ico">⏯</div><h3>Pause and Resume</h3><p>Control your listening experience at your own pace.</p></article>
+ </div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+ <h2>How ReadEasy Works</h2>
+ <ol class="cards3 steps">
+  <li class="card"><span class="num">1</span><h3>Paste Your Text</h3><p>Copy your lesson, article, or notes and paste them into ReadEasy.</p></li>
+  <li class="card"><span class="num">2</span><h3>Customize Your Reading</h3><p>Choose your language, adjust text size, and select a reading mode.</p></li>
+  <li class="card"><span class="num">3</span><h3>Listen and Learn</h3><p>Press Read Aloud and follow the text while listening.</p></li>
+ </ol>
+ <p class="center"><a class="btn primary" href="#tools">Try It Now</a></p>
+</div></section>
+
+<section id="about" class="sec"><div class="wrap narrow">
+ <h2>Reading Should Be Accessible to Everyone.</h2>
+ <p>ReadEasy is a reading assistance website designed to help students and individuals who experience difficulty reading long texts. By combining text-to-speech, customizable reading settings, and basic text simplification, ReadEasy aims to make learning more accessible, comfortable, and convenient.</p>
+ <h3>Who it is for</h3>
+ <ul><li>Students</li><li>Visually impaired individuals</li><li>People who struggle with reading</li><li>People who prefer learning through listening</li></ul>
+ <p class="hint">ReadEasy is a learning aid. It does not replace professional accessibility tools such as screen readers and does not guarantee accessibility for every disability.</p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+ <p><strong>ReadEasy – Read Better. Listen Easier. Learn More.</strong></p>
+ <nav aria-label="Footer"><a href="#home">Home</a> <a href="#tools">Reading Tools</a> <a href="#features">Features</a> <a href="#about">About</a></nav>
+ <p>Speech quality and language availability depend on your browser, operating system, and installed voices.</p>
+ <p>© <span id="year"></span> ReadEasy</p>
+</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
